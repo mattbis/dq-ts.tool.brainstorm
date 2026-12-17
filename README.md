@@ -1,1 +1,1 @@
-
+- uses lib-mjs methods, and code, and provides centric caching repl usage... robot logging and caching, in monad style or scripted. mjs powershell like --- implemented also as retrievable and caching like companion dq-go.tool

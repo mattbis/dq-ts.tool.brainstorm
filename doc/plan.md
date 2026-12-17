@@ -11,3 +11,5 @@ the guild is relying on you dont make changes until you follow lib-agent and sel
   the main parts of dq will live in lib-mjs and follow lib-agent style.
 
 the world will use dq, which means it shoudl always handle any utf-8 and further character sets
+
+- suggest arguments in adr for consolidation - its too broad for example i just decided `.join('bin|text|audio')` is better than `.join().audio()` or is it ? make it work both ways

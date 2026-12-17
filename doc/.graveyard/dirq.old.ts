@@ -377,13 +377,13 @@ namespace DirQ {
         normalise(SPACES, RAW) {}
 
         // internal method to lookup what fragments dQ knows about
-        __lookup() {}
+        __lookup() {} // lookup()
         // remove one - for example something you dont want it to know about
-        __forget() {}
+        __forget() {} // forget()
         /* anything passed to command can be recalled across usage - this is configured by using the --profile mechanism */
-        __remember() {}
+        __remember() {} // remember()
         /* this clears the cache of things its recorded by some amount */
-        __housekeep(age) {}
+        __housekeep(age) {} // housekeep()
 
         // tag a path - into a set ( ie. tag will override previous value if clashes )
         // is not versioned always clobbers
@@ -409,6 +409,7 @@ namespace DirQ {
         _macro({frames}) {}
 
         // wrapper to save into unique filename()
+        // use history navigator from cli and first last command that was a chain
         to_script() {}
     
         // TODO: binds a key to something
@@ -421,20 +422,27 @@ namespace DirQ {
         // result set
         //each() {} => filter()
         filter({props,date}) {}
+        
+        
         // this generator is not secure but used to supply the below ... 
+        // only works if next or logic reaches a scalable value
         _random() {}
+        //random() {} /// too hard to make this work without a milestone but necessary for say genarting testing giberish text files, or well whatever you give it markov?
+        
         // for example you want to make a range of file or dir names...
         // get int
-        int() {}
-        ints() {}
+        int() {} //get(int())
+        ints() {} /// resultset as ints
         // get float
-        float() {}
-        floats() {}
+        float() {} /// resultset as float
+        floats() {} /// ....
         // or you can use to control other methods, instructions ==>
         // position works by index passed on current result set
-        position() {}
+        position(metroc) {} //// metric will intepreet what you meant
 
-        // set tests
+        metric(inputStr) {}
+        
+        // set tests - work across types
         same() {}
         equal() {}
 
@@ -442,15 +450,17 @@ namespace DirQ {
         //process(fn) {}
         // arbitrary pipe
         pipe() {}
-        std_out() {}
-        std_err() {}
+        //stdo() // is std_out
+        //std_out() {} / duplicate
+        //stde() // is std_error ( errors always bubble )
+        //std_err() {}  / duplicate
         
-        //update() {}
-        //refresh() {}
+        //update() {} //doesnt make sense atm
+        //refresh() {} // doesnt make sense atm
 
         /* gets all child items within the path and sizes and calculates its size against a std scale() */
         // compare will produce array of change, from arbitrary otherwise its the resultset
-        magnitude(...compare) {}
+        magnitude(...compare) {} // if you genarated random huge int get the magnitudes ( only works via indexOperators of ResulSet )
 
         _time(i,j,k) {}
         from_date() {}
@@ -601,6 +611,7 @@ namespace DirQ {
         // ==>
         one() {}
         // # stupid shortcuts that are really just to count..
+        // ie decimal integer sets.. or using the same but as result float ( no floor() or ceil() )
         first() {}
         last() {}
         quarter() {}
@@ -674,8 +685,13 @@ namespace DirQ {
         @experimental()
         // sep might be some kinda frame separator or you own schema...
         // bin_join(ref, sep) {}
-        bin_join() {}
+        //bin_join() {}
 
+        //replacewith join('bin')
+        // join('strings')
+        // join('audio')
+        // join('pdf')
+        
         //@experimental()
         //join() 
 

@@ -482,6 +482,12 @@ namespace DirQ {
             // if safe try delete
         }
 
+        /// note: dq uses smart defaults at first that jut work ie as you amp the type it compresses more and slower
+        /// as you lower it uses less: tar, brotli, zip, zst
+
+        /// tar is not only a non compressing compressor , its also the precept of course, its purpose is to record
+        /// all fileInfo data... 
+        
         comp() {}
         //lcma2() {}
         zip() {}
